@@ -13,7 +13,8 @@ const res=await fetch(`${base}/v1/chat/completions`,{method:"POST",
   headers:{"content-type":"application/json",authorization:`Bearer ${key}`},
   body:JSON.stringify({model,messages:[{role:"user",content:prompt}]})});
 if(!res.ok){console.error(`API HTTP ${res.status}: ${await res.text()}`);process.exit(1);}
-const receipt=buildReceipt({model,prompt,response:await res.json()});
+let header=null;try{header=JSON.parse(res.headers.get("x-lightchain"));}catch{}
+const receipt=buildReceipt({model,prompt,response:await res.json(),header});
 receipt.verification=await verifyTx(receipt.tx_hash);
 const out=get("--out","receipt");
 await writeFile(`${out}.json`,JSON.stringify(receipt,null,2)+"\n");

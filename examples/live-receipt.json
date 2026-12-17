@@ -1,21 +1,22 @@
 {
   "schema": "lcai-receipt/v1",
-  "created_at": "2026-12-17T10:55:34.771Z",
+  "created_at": "2026-12-17T11:07:53.338Z",
   "network": {
-    "name": "Lightchain AI Testnet",
-    "chain_id": 8200,
-    "explorer": "https://testnet.lightscan.app"
+    "name": "Lightchain AI Mainnet",
+    "chain_id": 9200,
+    "explorer": "https://mainnet.lightscan.app"
   },
   "model": "gemma4:e2b",
-  "prompt": "Say hello from Lightchain in one short sentence.",
-  "answer": "Hello from Lightchain!",
-  "job_id": "chatcmpl-210947",
-  "session_id": null,
-  "tx_hash": null,
-  "worker": null,
+  "prompt": "Reply with the word verified.",
+  "answer": "verified",
+  "job_id": "210974",
+  "session_id": "184887",
+  "tx_hash": "0xe150d3ce7cebb74404ab6e3bc784d640ca7919d435836d7a98982f353b145856",
+  "worker": "0x884E859715C1330A66D02b654644C11dba1A0115",
   "usage": null,
   "verification": {
-    "verified": false,
-    "reason": "no tx_hash in API response"
+    "verified": true,
+    "block_number": 5521050,
+    "status": "0x1"
   }
 }

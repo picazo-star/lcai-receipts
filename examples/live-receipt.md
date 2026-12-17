@@ -1,16 +1,16 @@
 # Lightchain proof-of-inference receipt
 
 - **Model:** gemma4:e2b
-- **Job ID:** chatcmpl-210947
-- **Session ID:** null
-- **Transaction:** (not returned by API)
-- **Chain:** Lightchain AI Testnet (8200)
-- **Created:** 2026-12-17T10:55:34.771Z
+- **Job ID:** 210974
+- **Session ID:** 184887
+- **Transaction:** [0xe150d3ce7cebb74404ab6e3bc784d640ca7919d435836d7a98982f353b145856](https://mainnet.lightscan.app/tx/0xe150d3ce7cebb74404ab6e3bc784d640ca7919d435836d7a98982f353b145856)
+- **Chain:** Lightchain AI Mainnet (9200)
+- **Created:** 2026-12-17T11:07:53.338Z
 
 ## Prompt
 
-Say hello from Lightchain in one short sentence.
+Reply with the word verified.
 
 ## Answer
 
-Hello from Lightchain!
+verified
