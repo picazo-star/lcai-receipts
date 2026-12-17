@@ -1,0 +1,1 @@
+{"name":"lcai-receipts","version":"0.1.0","description":"Proof-of-inference receipts for Lightchain models","type":"module","bin":{"lcai-receipts":"./cli.mjs"},"scripts":{"test":"node --test"},"license":"MIT","engines":{"node":">=18"}}
