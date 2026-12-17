@@ -8,7 +8,7 @@ if(!prompt||args.includes("--help")){console.log('Usage: LIGHTCHAIN_API_KEY=... 
 const key=process.env.LIGHTCHAIN_API_KEY;
 if(!key){console.error("Set LIGHTCHAIN_API_KEY (never commit it).");process.exit(1);}
 const model=get("--model","gemma4:e2b");
-const base=process.env.LIGHTCHAIN_API_BASE||"https://chat-api.testnet.lightchain.ai";
+const base=process.env.LIGHTCHAIN_API_BASE||"https://chat-api.mainnet.lightchain.ai";
 const res=await fetch(`${base}/v1/chat/completions`,{method:"POST",
   headers:{"content-type":"application/json",authorization:`Bearer ${key}`},
   body:JSON.stringify({model,messages:[{role:"user",content:prompt}]})});

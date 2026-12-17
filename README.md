@@ -21,7 +21,7 @@ cp .env.example .env   # put your own key in LIGHTCHAIN_API_KEY, never commit it
 LIGHTCHAIN_API_KEY=... node cli.mjs "Explain on-chain inference in one sentence" --model gemma4:e2b --out receipt
 ```
 
-Models seen live on testnet: `gemma4:e2b`, `llama3-8b`.
+Default API base is mainnet (`https://chat-api.mainnet.lightchain.ai`); set `LIGHTCHAIN_API_BASE=https://chat-api.testnet.lightchain.ai` for testnet keys. Models seen live: `gemma4:e2b`, `llama3-8b`, `qwen3-coder-next`, `glm-4.7-flash` and more. Verified live 2026-12-17 with a Build with Lightchain program key — see `examples/live-receipt.md`. Note: the mainnet API response did not include a tx hash, so on-chain verification reports `verified: false` with the reason instead of inventing one.
 Output: `receipt.json` (schema `lcai-receipt/v1`) and `receipt.md`, plus an
 on-chain verification result from `eth_getTransactionReceipt`.
 
