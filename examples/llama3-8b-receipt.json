@@ -1,0 +1,22 @@
+{
+  "schema": "lcai-receipt/v1",
+  "created_at": "2026-12-17T11:11:53.890Z",
+  "network": {
+    "name": "Lightchain AI Mainnet",
+    "chain_id": 9200,
+    "explorer": "https://mainnet.lightscan.app"
+  },
+  "model": "llama3-8b",
+  "prompt": "In one sentence, why does verifiable AI inference matter?",
+  "answer": "Verifiable AI inference matters because it ensures that AI systems can be trusted to make accurate and reliable decisions, which is critical in high-stakes applications such as healthcare, finance, and transportation, where incorrect or biased AI outputs can have serious consequences.",
+  "job_id": "210985",
+  "session_id": "184933",
+  "tx_hash": "0x08cee0d107372558aee6cb090b2e7372880833b281cf8ee9e07a2fbbf660267e",
+  "worker": "0x6B9f09f546Af270808904b32FA9f48Ca9F6afdBD",
+  "usage": null,
+  "verification": {
+    "verified": true,
+    "block_number": 5521165,
+    "status": "0x1"
+  }
+}

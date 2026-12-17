@@ -1,0 +1,22 @@
+{
+  "schema": "lcai-receipt/v1",
+  "created_at": "2026-12-17T11:13:47.515Z",
+  "network": {
+    "name": "Lightchain AI Mainnet",
+    "chain_id": 9200,
+    "explorer": "https://mainnet.lightscan.app"
+  },
+  "model": "glm-4.7-flash",
+  "prompt": "Name three benefits of on-chain AI, one short line each.",
+  "answer": "1. **Immutable Audit Trail:** Guarantees data integrity and verifiable history.\n2. **Decentralized Incentives:** Enables fair rewards for model contributors.\n3. **Self-Executing Logic:** Automates smart contracts via AI predictions.",
+  "job_id": "210993",
+  "session_id": "184940",
+  "tx_hash": "0x1a5a46fffedfaac27da37037783e02224ab2f51902d610d09cd847fd640df58a",
+  "worker": "0x15bEa153e5f885bD9F15502D0E511D3F27FC7435",
+  "usage": null,
+  "verification": {
+    "verified": true,
+    "block_number": 5521217,
+    "status": "0x1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "lcai-receipt/v1",
+  "created_at": "2026-12-17T11:13:03.465Z",
+  "network": {
+    "name": "Lightchain AI Mainnet",
+    "chain_id": 9200,
+    "explorer": "https://mainnet.lightscan.app"
+  },
+  "model": "qwen3-coder-next",
+  "prompt": "Write a one-line JavaScript arrow function that adds two numbers. Code only.",
+  "answer": "```javascript\nconst add = (a, b) => a + b;\n```",
+  "job_id": "210989",
+  "session_id": "184936",
+  "tx_hash": "0xdc6b2aa08c4ca9b2e15d6e87fb3b589d8e9ee472e9cc8b189e7e7b7b17d2dd0c",
+  "worker": "0x7F8AD95608584E99832AD97FA8d2592D7a0E43B1",
+  "usage": null,
+  "verification": {
+    "verified": true,
+    "block_number": 5521189,
+    "status": "0x1"
+  }
+}

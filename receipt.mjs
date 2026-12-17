@@ -7,13 +7,31 @@ export function buildReceipt({model,prompt,response,header=null,now=new Date()})
     network:{name:"Lightchain AI Mainnet",chain_id:9200,explorer:"https://mainnet.lightscan.app"},
     model:model||response?.model||null,
     prompt,
-    answer:choice?.message?.content??null,
+    answer:choice?.message?.content??choice?.delta?.content??response?.answer??null,
     job_id:lc.job_id??response?.job_id??response?.jobId??null,
     session_id:lc.session_id??response?.session_id??response?.sessionId??null,
     tx_hash:lc.tx_hash??response?.tx_hash??response?.txHash??response?.transaction_hash??null,
     worker:lc.worker??response?.worker??null,
     usage:response?.usage??null,
   };
+}
+// Parse an OpenAI-style SSE stream. The Lightchain metadata (job_id, tx_hash,
+// worker) arrives in the top-level `lightchain` object of the last chunk
+// (and in the x-lightchain response header).
+export function parseStreamText(text){
+  let answer="",lightchain=null,model=null,usage=null,id=null;
+  for(const line of String(text).split(/\r?\n/)){
+    if(!line.startsWith("data:")) continue;
+    const data=line.slice(5).trim();
+    if(!data||data==="[DONE]") continue;
+    let chunk; try{chunk=JSON.parse(data);}catch{continue;}
+    model=chunk.model??model; id=chunk.id??id;
+    if(chunk.lightchain) lightchain=chunk.lightchain;
+    if(chunk.usage) usage=chunk.usage;
+    const delta=chunk.choices?.[0]?.delta?.content;
+    if(typeof delta==="string") answer+=delta;
+  }
+  return {answer,lightchain,model,usage,id};
 }
 export function receiptToMarkdown(r){
   const tx=r.tx_hash?`[${r.tx_hash}](${r.network.explorer}/tx/${r.tx_hash})`:"(not returned by API)";
