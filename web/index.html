@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lcai-receipts — Proof-of-Inference Receipts for Lightchain</title>
+<meta name="description" content="An open-source CLI that turns a Lightchain model call into a checkable proof-of-inference receipt, verified on-chain.">
+<style>
+  :root{--bg:#0b1020;--card:#131a30;--line:#263157;--text:#e8ecf8;--muted:#9aa7c7;--accent:#6ee7c8;--accent2:#7ab8ff}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 20px 64px}
+  .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 14px;color:var(--accent);font-size:13px;letter-spacing:.04em}
+  h1{font-size:42px;margin:18px 0 8px;line-height:1.15} h1 span{color:var(--accent)}
+  .lede{font-size:19px;color:var(--muted);max-width:680px}
+  h2{font-size:24px;margin:44px 0 14px} h2 span{color:var(--accent2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card b{color:var(--accent)} .card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+  pre{background:#0d1428;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.55}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  a{color:var(--accent2)} .tx{word-break:break-all;font-size:12.5px}
+  .ok{color:var(--accent);font-weight:700;white-space:nowrap}
+  .cta{display:inline-block;margin-top:10px;background:var(--accent);color:#06251c;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+  footer{margin-top:56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Build with Lightchain · Chain track · MIT</span>
+  <h1>lcai-receipts<br><span>Proof-of-inference receipts</span> for Lightchain models</h1>
+  <p class="lede">A screenshot proves nothing. <b>lcai-receipts</b> is a tiny open-source CLI that sends a prompt to a live Lightchain model and turns the answer into a <b>receipt anyone can check</b> — prompt, answer, job ID, and the on-chain transaction that proves the inference really ran.</p>
+  <a class="cta" href="https://github.com/picazo-star/lcai-receipts">View the code on GitHub</a>
+
+  <h2>How it <span>works</span></h2>
+  <div class="grid">
+    <div class="card"><b>1 · Ask a model</b><p>Sends your prompt to any Lightchain model through the OpenAI-compatible Developer API. Streaming supported with <code>--stream</code>.</p></div>
+    <div class="card"><b>2 · Capture the proof</b><p>Reads <code>job_id</code>, <code>session_id</code>, <code>tx_hash</code> and <code>worker</code> from the response's <code>lightchain</code> object, the <code>x-lightchain</code> header, or the last streaming chunk.</p></div>
+    <div class="card"><b>3 · Verify on-chain</b><p>Checks the transaction on Lightchain mainnet (chain 9200) via <code>eth_getTransactionReceipt</code> and reports <code>verified: true</code> only when the on-chain status is success.</p></div>
+    <div class="card"><b>4 · Share the receipt</b><p>Exports JSON + Markdown ready to paste into a README, demo, or program submission — no screenshot needed.</p></div>
+  </div>
+
+  <h2>Real receipts, <span>verified on mainnet</span></h2>
+  <p style="color:var(--muted)">Live runs from 17 December 2026. Every transaction below can be opened in the Lightchain explorer and checked independently.</p>
+  <table>
+    <tr><th>Model</th><th>Job ID</th><th>Transaction</th><th>Status</th></tr>
+    <tr><td>gemma4:e2b</td><td>210974</td><td class="tx"><a href="https://mainnet.lightscan.app/tx/0xe150d3ce7cebb74404ab6e3bc784d640ca7919d435836d7a98982f353b145856">0xe150d3ce…145856</a></td><td class="ok">verified: true</td></tr>
+    <tr><td>llama3-8b</td><td>210985</td><td class="tx"><a href="https://mainnet.lightscan.app/tx/0x08cee0d107372558aee6cb090b2e7372880833b281cf8ee9e07a2fbbf660267e">0x08cee0d1…660267e</a></td><td class="ok">verified: true</td></tr>
+    <tr><td>qwen3-coder-next</td><td>210989</td><td class="tx"><a href="https://mainnet.lightscan.app/tx/0xdc6b2aa08c4ca9b2e15d6e87fb3b589d8e9ee472e9cc8b189e7e7b7b17d2dd0c">0xdc6b2aa0…2dd0c</a></td><td class="ok">verified: true</td></tr>
+    <tr><td>glm-4.7-flash (streaming)</td><td>210993</td><td class="tx"><a href="https://mainnet.lightscan.app/tx/0x1a5a46fffedfaac27da37037783e02224ab2f51902d610d09cd847fd640df58a">0x1a5a46ff…df58a</a></td><td class="ok">verified: true</td></tr>
+  </table>
+
+  <h2>Try it <span>yourself</span></h2>
+  <p style="color:var(--muted)">Node.js 18+, zero dependencies. Bring your own Lightchain Developer API key — it stays on your machine and is never committed.</p>
+  <pre><code>git clone https://github.com/picazo-star/lcai-receipts &amp;&amp; cd lcai-receipts
+
+export LIGHTCHAIN_API_KEY=your_key_here
+
+# Basic receipt
+node cli.mjs "Reply with the word verified."
+
+# Streaming, pick a model
+node cli.mjs --stream --model glm-4.7-flash "Explain Lightchain in one sentence."
+
+npm test   # mocked tests, no key needed</code></pre>
+
+  <h2>Why it <span>matters</span></h2>
+  <p style="color:var(--muted)">Verifiable AI is Lightchain's core promise — but a promise is only useful if people can check it in one command. lcai-receipts makes every model answer carry its own evidence: the job record on-chain. Builders can attach receipts to demos, benchmarks, and submissions, and anyone can re-verify them without trusting the author.</p>
+
+  <footer>
+    Built by Edy (<a href="https://github.com/picazo-star">picazo-star</a>) for the Build with Lightchain program · MIT license ·
+    <a href="https://github.com/picazo-star/lcai-receipts">github.com/picazo-star/lcai-receipts</a>
+  </footer>
+</div>
+</body>
+</html>
